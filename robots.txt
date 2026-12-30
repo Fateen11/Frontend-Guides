@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /quiz/
+Disallow: /exam/
+Disallow: /certificate.html
+Sitemap: https://fateen11.github.io/Frontend-Guides/sitemap.xml

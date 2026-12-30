@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fef3c7">
+  <title>Get Started with HTML | Frontend Guides</title>
+  <meta name="description" content="Set up a code editor, create your first index.html file, and view it in your browser.">
+  <link rel="icon" type="image/x-icon" href="icon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg:#fffaf2; --surface:rgba(255,255,255,.84); --surface-solid:#fff;
+      --text:#1f2937; --muted:#596273; --line:rgba(31,41,55,.10);
+      --orange:#fb923c; --pink:#f472b6; --purple:#a78bfa; --blue:#60a5fa;
+      --gradient:linear-gradient(110deg,#fb923c 0%,#f472b6 52%,#a78bfa 100%);
+      --hero-wash:linear-gradient(135deg,#fff1cf 0%,#ffe2ee 52%,#e8e2ff 100%);
+      --shadow:0 18px 55px rgba(83,60,91,.10); --header:rgba(255,250,242,.82);
+    }
+    body.dark {
+      color-scheme:dark; --bg:#1e293b; --surface:rgba(31,41,55,.88); --surface-solid:#1f2937;
+      --text:#e0e7ff; --muted:#a5b4fc; --line:rgba(224,231,255,.12);
+      --hero-wash:linear-gradient(135deg,#29364c 0%,#382d49 52%,#292d50 100%);
+      --shadow:0 18px 55px rgba(0,0,0,.24); --header:rgba(30,41,59,.84);
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;min-width:320px;background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;line-height:1.7;transition:background .25s,color .25s}
+    a{color:inherit} button{font:inherit}
+    .container{width:min(1060px,calc(100% - 40px));margin-inline:auto}
+    .site-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:var(--header);border-bottom:1px solid var(--line)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:-.04em}
+    .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}.brand span{font-size:1.05rem}
+    .nav-links{display:flex;align-items:center;gap:25px}.nav-links a{color:var(--muted);font-size:.88rem;font-weight:600;text-decoration:none}
+    .nav-links a:hover{color:var(--text)}
+    .nav-actions{display:flex;gap:10px}
+    .theme-toggle,.menu-toggle{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);cursor:pointer}
+    .menu-toggle{display:none}
+    .hero{padding:55px 0 24px}
+    .hero-panel{border:1px solid var(--line);border-radius:30px;padding:clamp(28px,5vw,58px);background:var(--hero-wash);box-shadow:var(--shadow)}
+    .eyebrow{display:inline-flex;padding:7px 13px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(255,255,255,.42);color:#704d68;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+    body.dark .eyebrow{color:#f2d9ef;border-color:var(--line);background:rgba(31,41,55,.38)}
+    h1{max-width:780px;margin:18px 0 12px;font-size:clamp(2.35rem,6vw,4.4rem);line-height:1.1;letter-spacing:-.06em}
+    .gradient-text{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{max-width:700px;margin:0;color:var(--muted)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+    .button{min-height:47px;display:inline-flex;align-items:center;justify-content:center;padding:10px 19px;border:1px solid transparent;border-radius:14px;text-decoration:none;font-size:.88rem;font-weight:700;transition:transform .2s}
+    .button:hover{transform:translateY(-2px)}.primary{color:#fff;background:var(--gradient)}.secondary{color:var(--text);background:var(--surface);border-color:var(--line)}
+    .section{padding:35px 0}.section-heading{margin-bottom:20px}
+    .kicker{margin:0 0 5px;color:#d977a8;font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    h2{margin:0;font-size:clamp(1.65rem,3vw,2.35rem);line-height:1.25;letter-spacing:-.045em}
+    .section-intro{margin:8px 0 0;color:var(--muted);max-width:720px;font-size:.92rem}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .card{padding:22px;border:1px solid var(--line);border-radius:21px;background:var(--surface);box-shadow:0 8px 25px rgba(31,41,55,.035)}
+    .card h3{margin:0 0 7px;font-size:1.05rem;letter-spacing:-.02em}.card p{margin:0;color:var(--muted);font-size:.86rem}
+    .os-label{display:inline-flex;margin-bottom:12px;padding:5px 10px;border-radius:9px;background:rgba(96,165,250,.14);font-size:.72rem;font-weight:800}
+    .text-link{display:inline-block;margin-top:13px;color:#c05b91;font-size:.84rem;font-weight:700;text-decoration:none}
+    .steps{display:grid;gap:14px}
+    .step{display:grid;grid-template-columns:52px 1fr;gap:17px;padding:21px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+    .number{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--hero-wash);font-weight:800}
+    .step h3{margin:0 0 5px;font-size:1rem}.step p{margin:0;color:var(--muted);font-size:.88rem}
+    .step ul{margin:9px 0 0;padding-left:20px;color:var(--muted);font-size:.87rem}
+    code,.kbd{font-family:Consolas,'Courier New',monospace}
+    code{padding:2px 6px;border-radius:6px;background:rgba(148,163,184,.16);color:var(--text);font-size:.92em}
+    .kbd{display:inline-block;padding:2px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--surface-solid);font-size:.78rem;font-weight:700}
+    .code-sample{margin-top:12px;padding:15px 17px;overflow-x:auto;border:1px solid var(--line);border-radius:13px;background:rgba(15,23,42,.94);color:#e2e8f0;font: .84rem/1.65 Consolas,'Courier New',monospace;white-space:pre}
+    .note{margin-top:15px;padding:15px 18px;border:1px solid rgba(251,146,60,.28);border-radius:15px;background:rgba(251,146,60,.09);font-size:.85rem}
+    .note strong{color:var(--text)}
+    .finish{margin:30px 0 55px;padding:30px;text-align:center;border:1px solid var(--line);border-radius:25px;background:var(--hero-wash)}
+    .finish h2{margin-bottom:8px}.finish p{max-width:650px;margin:0 auto;color:var(--muted)}
+    footer{padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    a:focus-visible,button:focus-visible{outline:3px solid #6366f1;outline-offset:3px}
+    @media(max-width:760px){.nav{min-height:68px}.menu-toggle{display:grid}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 22px;flex-direction:column;align-items:stretch;gap:14px;background:var(--surface-solid);border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.nav-links a{padding:5px 0}.grid{grid-template-columns:1fr}.hero{padding-top:30px}}
+    @media(max-width:500px){.container{width:calc(100% - 28px)}.brand span{font-size:.94rem}.brand img{width:37px;height:37px}.hero-panel{padding:27px 21px}.step{grid-template-columns:42px 1fr;gap:12px}.number{width:38px;height:38px}.button{width:100%}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://fateen11.github.io/Frontend-Guides/get-started.html">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Frontend Guides home"><img src="1.png" alt=""><span>Frontend Guides</span></a>
+      <nav class="nav-links" id="primaryNav" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="content.html">Explore guides</a><a href="notices.html">Notices</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="darkModeToggle" type="button" aria-label="Switch to dark mode" title="Toggle colour theme">🌙</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-panel">
+          <span class="eyebrow">✦ Your first setup</span>
+          <h1>Get started with <span class="gradient-text">HTML.</span></h1>
+          <p>Before writing your first line of code, set up a place to write it. This walkthrough will help you choose an editor, create <code>index.html</code>, and view your page in a browser.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#choose-editor">Choose your code editor ↓</a>
+            <a class="button secondary" href="#first-file">Skip to creating your file</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="choose-editor">
+      <div class="container">
+        <div class="section-heading">
+          <p class="kicker">Step 01 · Choose your tool</p>
+          <h2>Pick a code editor for your computer.</h2>
+          <p class="section-intro">A code editor is an application where you write and edit code. Visual Studio Code (VS Code) is a good choice for beginners because it works on Windows, macOS and Linux. You can also begin with a basic text editor.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <span class="os-label">Windows</span>
+            <h3>Recommended: Visual Studio Code</h3>
+            <p>Download the Windows installer, open it, and follow the setup instructions. After installation, launch Visual Studio Code from the Start menu.</p>
+            <a class="text-link" href="https://code.visualstudio.com/Download" target="_blank" rel="noopener noreferrer">Download VS Code for Windows ↗</a>
+            <p style="margin-top:12px"><strong>Already have an editor?</strong> Notepad can also create HTML files. Make sure you save the file with the <code>.html</code> extension, not <code>.txt</code>.</p>
+          </article>
+          <article class="card">
+            <span class="os-label">macOS</span>
+            <h3>Recommended: Visual Studio Code</h3>
+            <p>Download the macOS version that matches your Mac, open the downloaded file, and follow the installation steps. Then open Visual Studio Code from Applications.</p>
+            <a class="text-link" href="https://code.visualstudio.com/Download" target="_blank" rel="noopener noreferrer">Download VS Code for macOS ↗</a>
+            <p style="margin-top:12px"><strong>Built-in option:</strong> TextEdit can be used too. In TextEdit, choose <em>Format → Make Plain Text</em> before writing code.</p>
+          </article>
+          <article class="card">
+            <span class="os-label">Linux</span>
+            <h3>Recommended: Visual Studio Code</h3>
+            <p>Choose the package for your Linux distribution from the official download page, install it using your distribution's package installer, and launch VS Code.</p>
+            <a class="text-link" href="https://code.visualstudio.com/Download" target="_blank" rel="noopener noreferrer">Download VS Code for Linux ↗</a>
+            <p style="margin-top:12px"><strong>Other options:</strong> Text editors such as Gedit, GNOME Text Editor or Kate can also edit HTML files.</p>
+          </article>
+        </div>
+        <div class="note"><strong>Quick tip:</strong> You do not need a powerful computer or a paid application to learn HTML. A plain-text editor and a web browser are enough. Avoid word processors such as Microsoft Word for writing HTML because they may add formatting that does not belong in your code.</div>
+      </div>
+    </section>
+
+    <section class="section" id="first-file">
+      <div class="container">
+        <div class="section-heading">
+          <p class="kicker">Step 02 · Create your first file</p>
+          <h2>Make an <code>index.html</code> file.</h2>
+          <p class="section-intro">The file will contain your HTML code. Keep it somewhere easy to find, such as a folder on your Desktop or in Documents.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="number">1</div>
+            <div><h3>Open your code editor.</h3><p>Launch Visual Studio Code or the text editor you chose. If VS Code shows a welcome screen, you can close or ignore it.</p></div>
+          </article>
+          <article class="step">
+            <div class="number">2</div>
+            <div><h3>Create a project folder (recommended).</h3><p>Create a new folder somewhere easy to find and name it <code>My First Website</code>. In VS Code, use <strong>File → Open Folder</strong> and select that folder. This keeps your website files together.</p></div>
+          </article>
+          <article class="step">
+            <div class="number">3</div>
+            <div><h3>Create a new file.</h3><p>In VS Code, choose <strong>File → New Text File</strong>, or click the new-file icon in the Explorer panel. Name the file exactly <code>index.html</code>.</p><p style="margin-top:8px">If you are using another editor, choose <strong>New File</strong> and continue to the save step.</p></div>
+          </article>
+          <article class="step">
+            <div class="number">4</div>
+            <div><h3>Write a little HTML.</h3><p>For a first test, type or paste this basic page into the empty file:</p>
+              <pre class="code-sample">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;My First Website&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, world!&lt;/h1&gt;
+  &lt;p&gt;I made my first web page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+          </article>
+          <article class="step">
+            <div class="number">5</div>
+            <div><h3>Save your file.</h3><p>Choose <strong>File → Save</strong>, or press <span class="kbd">Ctrl</span> + <span class="kbd">S</span> on Windows/Linux. On macOS, press <span class="kbd">⌘</span> + <span class="kbd">S</span>.</p><p style="margin-top:8px">If a Save As window appears, choose your <code>My First Website</code> folder, enter <code>index.html</code> as the filename, and save. Check that the file ends in <code>.html</code>.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="browser">
+      <div class="container">
+        <div class="section-heading">
+          <p class="kicker">Step 03 · View your webpage</p>
+          <h2>Open the file in your browser.</h2>
+          <p class="section-intro">Your browser reads the HTML file and displays it as a webpage. You do not need to publish it online for this step.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="number">1</div>
+            <div><h3>Find your saved file.</h3><p>Open File Explorer on Windows, Finder on macOS, or your file manager on Linux. Go to the folder where you saved <code>index.html</code>.</p></div>
+          </article>
+          <article class="step">
+            <div class="number">2</div>
+            <div><h3>Open it with a browser.</h3><p>Double-click <code>index.html</code>. It should open in your default browser, such as Chrome, Edge, Firefox or Safari.</p><p style="margin-top:8px">If it opens in your code editor instead, right-click the file, choose <strong>Open with</strong>, and select a web browser.</p></div>
+          </article>
+          <article class="step">
+            <div class="number">3</div>
+            <div><h3>Make a change and refresh.</h3><p>Go back to your editor and change the heading text, for example, from <code>Hello, world!</code> to <code>Welcome to my website!</code>.</p><p style="margin-top:8px">Save the file again with <span class="kbd">Ctrl</span> + <span class="kbd">S</span> (Windows/Linux) or <span class="kbd">⌘</span> + <span class="kbd">S</span> (macOS). Then switch to the browser and refresh the page.</p><p style="margin-top:8px">Use the browser's refresh button or press <span class="kbd">Ctrl</span> + <span class="kbd">R</span> on Windows/Linux, or <span class="kbd">⌘</span> + <span class="kbd">R</span> on macOS. Your updated webpage should appear.</p></div>
+          </article>
+        </div>
+        <div class="note"><strong>Remember this cycle:</strong> Edit your code → Save the file → Refresh your browser. If the page does not change, check that you saved the correct file and refreshed the browser tab showing that file.</div>
+      </div>
+    </section>
+
+    <section class="container finish">
+      <p class="kicker">You're ready to begin</p>
+      <h2>Your first webpage is on screen.</h2>
+      <p>You now have a code editor, an HTML file and a browser preview. Continue with the HTML Basics guide to learn what the elements in your file do and how to build your own page.</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="button primary" href="content.html">Explore HTML lessons ↗</a>
+        <a class="button secondary" href="index.html">Back to home</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><span>© 2026 Frontend Guides. Open-source under the MIT License.</span><a href="index.html">Frontend Guides home</a></div></footer>
+
+  <script>
+    const body = document.body;
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const menuToggle = document.getElementById('menuToggle');
+    const primaryNav = document.getElementById('primaryNav');
+
+    if (localStorage.getItem('fg-theme') === 'dark') body.classList.add('dark');
+    function updateThemeButton() {
+      const dark = body.classList.contains('dark');
+      darkModeToggle.textContent = dark ? '☀️' : '🌙';
+      darkModeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    updateThemeButton();
+    darkModeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      localStorage.setItem('fg-theme', body.classList.contains('dark') ? 'dark' : 'light');
+      updateThemeButton();
+    });
+    menuToggle.addEventListener('click', () => {
+      const open = primaryNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      menuToggle.textContent = open ? '✕' : '☰';
+    });
+    primaryNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      primaryNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation');
+      menuToggle.textContent = '☰';
+    }));
+  </script>
+</body>
+</html>
