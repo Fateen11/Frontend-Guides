@@ -112,7 +112,7 @@ const LESSON_STEPS = [
   {
     id: 'q-1',
     type: 'mcq',
-    title: 'How do you explicitly connect a <label> to an <input>?',
+    title: 'How do you explicitly connect a label to an input?',
     prompt: 'Pick the matching attribute pair:',
     options: [
       { text: '<code>for</code> on <code>&lt;label&gt;</code> matches <code>id</code> on <code>&lt;input&gt;</code>', correct: true },
@@ -591,7 +591,7 @@ function renderCompletionScreen() {
 
       <div class="complete-actions">
         <button type="button" class="btn-secondary" id="restartBtn">↻ Practice Again</button>
-        <a href="/content.html" class="action-btn" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">Continue</a>
+        <a href="../content.html" class="action-btn" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">Continue</a>
       </div>
     </section>
   `;

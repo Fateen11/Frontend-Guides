@@ -199,7 +199,7 @@ const LESSON_STEPS = [
   {
     id: 'q-3',
     type: 'mcq',
-    title: 'What happens with a plain <script src="app.js"> in <head>?',
+    title: 'What happens with a plain (script src="app.js") in head?',
     prompt: 'If app.js immediately looks for #hero-title with no defer attribute:',
     options: [
       { text: 'It may find <code>null</code> because the HTML below hasn’t been parsed yet', correct: true },
@@ -618,7 +618,7 @@ function renderCompletionScreen() {
 
       <div class="complete-actions">
         <button type="button" class="btn-secondary" id="restartBtn">↻ Practice Again</button>
-        <a href="/content.html" class="action-btn" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">Continue</a>
+        <a href="../content.html" class="action-btn" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">Continue</a>
       </div>
     </section>
   `;

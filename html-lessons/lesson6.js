@@ -211,7 +211,7 @@ const LESSON_STEPS = [
       </p>
       <pre class="code-block"><span class="tok-tag">&lt;nav</span> <span class="tok-attr">aria-label</span>=<span class="tok-str">"Primary"</span><span class="tok-tag">&gt;</span>
   <span class="tok-tag">&lt;a</span> <span class="tok-attr">href</span>=<span class="tok-str">"/index.html"</span><span class="tok-tag">&gt;</span>Home<span class="tok-tag">&lt;/a&gt;</span>
-  <span class="tok-tag">&lt;a</span> <span class="tok-attr">href</span>=<span class="tok-str">"/content.html"</span><span class="tok-tag">&gt;</span>Course 1<span class="tok-tag">&lt;/a&gt;</span>
+  <span class="tok-tag">&lt;a</span> <span class="tok-attr">href</span>=<span class="tok-str">"../content.html"</span><span class="tok-tag">&gt;</span>Course 1<span class="tok-tag">&lt;/a&gt;</span>
 <span class="tok-tag">&lt;/nav&gt;</span></pre>
     `
   },
@@ -599,7 +599,7 @@ function renderCompletionScreen() {
 
       <div class="complete-actions">
         <button type="button" class="btn-secondary" id="restartBtn">↻ Practice Again</button>
-        <a href="/content.html" class="action-btn" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">Continue</a>
+        <a href="../content.html" class="action-btn" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">Continue</a>
       </div>
     </section>
   `;

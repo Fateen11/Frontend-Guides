@@ -98,7 +98,7 @@ const LESSON_STEPS = [
     id: 'teach-1',
     type: 'teach',
     badge: 'Concept 1 of 4',
-    title: 'Unordered Lists (<ul>) & List Items (<li>)',
+    title: 'Unordered Lists (ul) & List Items (li)',
     html: `
       <p class="step-body">
         Use an <strong>unordered list</strong> (<code>&lt;ul&gt;</code>) when item order does not matter—like features, shopping items, or nav links. Every item inside uses <strong><code>&lt;li&gt;</code></strong>.
@@ -114,7 +114,7 @@ const LESSON_STEPS = [
     id: 'q-1',
     type: 'mcq',
     title: 'Which tag represents each individual item inside a list?',
-    prompt: 'Pick the child tag used inside both <ul> and <ol>:',
+    prompt: 'Pick the child tag used inside both ul and ol:',
     options: [
       { text: '<code>&lt;li&gt;</code>', correct: true },
       { text: '<code>&lt;item&gt;</code>', correct: false },
@@ -127,7 +127,7 @@ const LESSON_STEPS = [
     id: 'teach-2',
     type: 'teach',
     badge: 'Concept 2 of 4',
-    title: 'Ordered Lists (<ol>) & Sequence',
+    title: 'Ordered Lists (ol) & Sequence',
     html: `
       <p class="step-body">
         Use an <strong>ordered list</strong> (<code>&lt;ol&gt;</code>) when sequence matters—such as recipe steps, rankings, or exam instructions. Browsers number items automatically.
@@ -177,7 +177,7 @@ const LESSON_STEPS = [
   {
     id: 'q-3',
     type: 'mcq',
-    title: 'Which direct child is valid inside a <ul>?',
+    title: 'Which direct child is valid inside a ul?',
     prompt: 'Choose the proper markup rule for lists:',
     options: [
       { text: 'Direct children of <code>&lt;ul&gt;</code> should be <code>&lt;li&gt;</code> elements', correct: true },

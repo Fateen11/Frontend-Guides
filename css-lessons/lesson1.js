@@ -616,7 +616,7 @@ function renderCompletionScreen() {
 
       <div class="complete-actions">
         <button type="button" class="btn-secondary" id="restartBtn">↻ Practice Again</button>
-        <a href="/content.html" class="action-btn" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">Continue</a>
+        <a href="../content.html" class="action-btn" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">Continue</a>
       </div>
     </section>
   `;
